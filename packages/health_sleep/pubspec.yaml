@@ -1,0 +1,6 @@
+name: health_sleep
+description: Shared sleep observations, journal formats and metrics.
+publish_to: none
+environment:
+  sdk: ^3.13.0
+resolution: workspace

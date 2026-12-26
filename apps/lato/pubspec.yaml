@@ -1,0 +1,30 @@
+name: lato
+description: An independent, local-first sleep journal.
+publish_to: none
+version: 0.7.0+8
+
+environment:
+  sdk: ^3.13.0
+resolution: workspace
+
+dependencies:
+  cupertino_icons: ^1.0.9
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  health_sleep:
+    path: ../../packages/health_sleep
+  sleep_journal:
+    path: ../../packages/sleep_journal
+  drift: ^2.35.0
+  drift_flutter: ^0.3.1
+  intl: ^0.20.3
+  liquid_glass_widgets: 1.15.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

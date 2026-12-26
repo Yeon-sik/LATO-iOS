@@ -1,0 +1,8 @@
+name: lato_public_workspace
+publish_to: none
+environment:
+  sdk: ^3.13.0
+workspace:
+  - apps/lato
+  - packages/health_sleep
+  - packages/sleep_journal

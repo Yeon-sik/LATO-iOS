@@ -1,0 +1,47 @@
+name: LATO iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/ios-070]
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.0'
+          channel: stable
+
+      - name: Resolve workspace dependencies
+        working-directory: apps/lato
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build release for physical iPhone
+        working-directory: apps/lato
+        run: |
+          xcodebuild -version
+          flutter build ios --release --no-codesign --no-pub
+
+      - name: Package and verify unsigned IPA
+        working-directory: apps/lato
+        run: bash tool/package-iphone.sh
+
+      - name: Upload IPA and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: lato-ios-unsigned-ipa
+          path: |
+            apps/lato/build/ios-sideload/Lato-unsigned.ipa
+            apps/lato/build/ios-sideload/Lato-unsigned.ipa.sha256
+            apps/lato/build/ios-sideload/Lato.entitlements
+          if-no-files-found: error
+          retention-days: 14
