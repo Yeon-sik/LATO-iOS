@@ -34,7 +34,12 @@ mkdir "$staging/Payload"
 ditto "$app" "$staging/Payload/Runner.app"
 # Preserve the request for re-signers. Apple provisioning is still required.
 runner="$staging/Payload/Runner.app"
-codesign --force --sign - --timestamp=none --entitlements ios/Runner/Runner.entitlements --generate-entitlement-der "$runner"
+for framework in "$runner"/Frameworks/*.framework; do
+  [[ -d "$framework" ]] || continue
+  codesign --force --sign - --timestamp=none "$framework"
+done
+plutil -convert xml1 -o "$staging/request.plist" ios/Runner/Runner.entitlements
+codesign --force --sign - --timestamp=none --entitlements "$staging/request.plist" --generate-entitlement-der "$runner"
 codesign --display --entitlements - "$runner" > "$staging/embedded.plist"
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.healthkit' "$staging/embedded.plist")" == true ]]
 ipa="$name-healthkit.ipa"
