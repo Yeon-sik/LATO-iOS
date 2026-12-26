@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
 jobs:
   ipa:
     runs-on: xcode-27
@@ -44,4 +48,4 @@ jobs:
             apps/lato/build/ios-sideload/Lato-healthkit.ipa.sha256
             apps/lato/build/ios-sideload/Lato.entitlements
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
