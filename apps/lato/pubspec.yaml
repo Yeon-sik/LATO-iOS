@@ -1,7 +1,7 @@
 name: lato
 description: An independent, local-first sleep journal.
 publish_to: none
-version: 0.7.0+8
+version: 0.7.1+9
 
 environment:
   sdk: ^3.13.0

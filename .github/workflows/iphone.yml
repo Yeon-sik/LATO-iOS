@@ -31,17 +31,17 @@ jobs:
           xcodebuild -version
           flutter build ios --release --no-codesign --no-pub
 
-      - name: Package and verify unsigned IPA
+      - name: Verify embedded HealthKit request before device signing
         working-directory: apps/lato
         run: bash tool/package-iphone.sh
 
       - name: Upload IPA and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: lato-ios-unsigned-ipa
+          name: lato-ios-healthkit
           path: |
-            apps/lato/build/ios-sideload/Lato-unsigned.ipa
-            apps/lato/build/ios-sideload/Lato-unsigned.ipa.sha256
+            apps/lato/build/ios-sideload/Lato-healthkit.ipa
+            apps/lato/build/ios-sideload/Lato-healthkit.ipa.sha256
             apps/lato/build/ios-sideload/Lato.entitlements
           if-no-files-found: error
           retention-days: 14

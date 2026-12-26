@@ -32,7 +32,12 @@ staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 mkdir "$staging/Payload"
 ditto "$app" "$staging/Payload/Runner.app"
-ipa="$name-unsigned.ipa"
+# Preserve the request for re-signers. Apple provisioning is still required.
+runner="$staging/Payload/Runner.app"
+codesign --force --sign - --timestamp=none --entitlements ios/Runner/Runner.entitlements --generate-entitlement-der "$runner"
+codesign --display --entitlements - "$runner" > "$staging/embedded.plist"
+[[ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.healthkit' "$staging/embedded.plist")" == true ]]
+ipa="$name-healthkit.ipa"
 ditto -c -k --norsrc --keepParent "$staging/Payload" "$output/$ipa"
 cd "$output"
 unzip -tq "$ipa"
